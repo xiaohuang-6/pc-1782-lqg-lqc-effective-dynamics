@@ -1,0 +1,15 @@
+{
+  "compression": "gzip -n -9 (deterministic)",
+  "converged_results.json.gz": {
+    "gz_bytes": 12031,
+    "gz_sha256": "d3e0efc07749918c8c7b4aa471f640c9d3bee84ba791ba5887516caa49e0064b",
+    "raw_bytes": 41241,
+    "raw_sha256": "4e2bbfb99b6e9e3190c1d6a2cd3f67523815fa54c298590f73c0e65653a9d996"
+  },
+  "solve_fixed.cpp.gz": {
+    "gz_bytes": 11134,
+    "gz_sha256": "a78c0e83126306fc89d999664b14e7de7331c32ed5907ef0b3f5d6efd87d05f4",
+    "raw_bytes": 45467,
+    "raw_sha256": "3aa2184f9ddec55f1d03771605eedcc809c77fb2324cafcc266c39bb2cc7a140"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "adlp_relational_max_x_err": 7.105427357601002e-15,
+  "archive_audit": {
+    "N_fixed": 32768,
+    "T_range": [
+      40.0,
+      80.0
+    ],
+    "defects": [
+      "Performs zero derivation from full (3+1)D LQG; integrates only symmetry-reduced effective LQC.",
+      "Uses non-standard <bits/stdc++.h> and lacks CLI argc validation.",
+      "Dead unused helper G(), unused variable R, and two unused state vector slots.",
+      "Sentinel b=c=-99 leaks into id==1782 initialization (overwritten only when N>=1).",
+      "setprecision(11) truncates output doubles (contaminating small errors at ~1e-10).",
+      "Omits j=0 bounce point from max-error loops; omits H error and relative scale-factor error.",
+      "Fixed N=32768 regardless of (g, T); omits w=-1 static boundary, w=1 stiff scalar, phantom w<-1, and pre-bounce branch t<0.",
+      "Unmonitored secular drift from nonzero bounce invariant defect dI_b acts as spurious cosmological constant Lambda_num = 3*dI_b."
+    ],
+    "g_range": [
+      2.25,
+      5.25
+    ],
+    "max_drift_formula_rel_err": 0.004875036965700352,
+    "max_replay_diff_C": 1.962303720828273e-15,
+    "max_replay_diff_a": 5.076259412817308e-10,
+    "max_u_verlet_a_err": 9.684697488410166e-12,
+    "n_shards": 4,
+    "rows_per_shard": 2048,
+    "total_rows": 8192,
+    "w_range": [
+      -0.25,
+      0.75
+    ],
+    "worst_C": 2.8803560226e-11,
+    "worst_D": 5.9466508873e-07
+  },
+  "citation_erratum": {
+    "actual_paper_at_1710_04031": "Haunschild, Hug, Brandle, Bornmann (2017), Microsoft Academic vs Web of Science linked references",
+    "corrected_primary_sources": [
+      "https://arxiv.org/abs/1706.09833",
+      "https://arxiv.org/abs/1710.04015",
+      "https://arxiv.org/abs/1801.00768",
+      "https://arxiv.org/abs/1906.05315"
+    ],
+    "erroneous_url": "https://arxiv.org/abs/1710.04031",
+    "metadata_entry": "settled[0]"
+  },
+  "claim": "partial_result",
+  "does_derive_full_lqg": false,
+  "full_id": "PC-001782",
+  "han_liu_mu_min_max_ratio_err": 6.661338147750939e-16,
+  "lqg_effective_constants": {
+    "Delta_over_lPl2": 5.170045537719121,
+    "H_dS_exact_tPl_m1": -0.41630863361148807,
+    "Lambda_eff_lPl_m2": 0.5199386352583926,
+    "R_dS_exact_lPl_m2": 2.0797545410335703,
+    "alpha_DL": 0.6795490184754158,
+    "gamma_BBN_alpha_7_8": 0.14586499149789456,
+    "gamma_DL": 0.23753295796592067,
+    "gamma_mLQC_II_sign_flip": 0.5773502691896258,
+    "gamma_star_alpha_zero": 0.4472135954999579,
+    "low_rho_coeff_LQC": -1.0,
+    "low_rho_coeff_mLQC_I": -4.169265718360119,
+    "low_rho_coeff_mLQC_II": -0.20768357040997013,
+    "m1_post_bound_gamma_DL": 0.053408496920764055,
+    "m1_post_max_rel_observed": 0.053348262427257875,
+    "m1_post_t_below_1pct_tPl_rad": 0.51513671875,
+    "m2_endpoint_bound_gamma_DL": 0.11284381224007967,
+    "m2_max_rel_observed": 0.11284318613615896,
+    "rho_c_LQC_rhoPl": 0.40920343688408833,
+    "rho_c_mLQC_II_rhoPl": 1.7291658991358398,
+    "rho_c_mLQC_I_rhoPl": 0.09683712409632463
+  },
+  "mu_bar_unique_alpha": -0.5,
+  "open_gaps": [
+    "No derivation of the mu_bar scheme (alpha = -1/2) from a non-graph-changing full (3+1)D LQG quantum Hamiltonian constraint operator.",
+    "Coherent-state spread corrections O(t_coh) beyond leading order are not controlled.",
+    "No continuum-limit equivalence proof linking EPRL spin-foam cosmology or GFT condensates to canonical mLQC-I across general matter.",
+    "Strict spatial homogeneity/isotropy and classical matter coupling assumed throughout."
+  ],
+  "problem_id": "PC-1782",
+  "secular_breakdown_demo": {
+    "a_exact_final": 63.24555419157936,
+    "a_final_fake": 1.254730366588464,
+    "a_max_fake": 5.610025863291864,
+    "dI_bounce": -0.001008539413055086,
+    "g": 4,
+    "h": 0.2,
+    "t_fake_turnaround_observed": 24.8,
+    "t_fake_turnaround_theorem2": 24.731100594292858
+  },
+  "theorems_proved": 6,
+  "title": "Partial result: Audited LQC baseline, RK4 secular drift theorem, mLQC-I/II effective-dynamics classification, mu_0 obstruction, and Han-Liu mu_min defect"
+}

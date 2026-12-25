@@ -1,0 +1,42 @@
+{
+  "problem_id": "PC-001782",
+  "short_id": "PC-1782",
+  "description": "Byte-faithful archive of the original precomputed 4-shard homogeneous LQC toy-dynamics calculation (2048 rows/shard, 8192 total).",
+  "original_solver_scope": "Symmetry-reduced flat effective LQC ODE only (8*pi*G/3 = 1, rho_c = 1, w in [-0.25, 0.75)); NO derivation from full LQG.",
+  "compression": "gzip -n -9 (deterministic, zero mtime/filename header)",
+  "files": {
+    "solve.cpp": {
+      "bytes": 2372,
+      "sha256": "e83a2e71392ee32bdff12f82ad2b65e1a1cf5af3683d75e3bb0eda3911da3018",
+      "stored_as": "archive/solve.cpp"
+    },
+    "results_0.json": {
+      "raw_bytes": 209851,
+      "raw_sha256": "93190aba2ed988b7c0b545f86b6454f66ef6f5aee3ddcfb197b1ec8b6db3f811",
+      "gz_bytes": 89223,
+      "gz_sha256": "f33fdeefb0de47a46ce5d4860826b5f2738191334aadd47f1baa6928fc650c74",
+      "stored_as": "archive/results_0.json.gz"
+    },
+    "results_1.json": {
+      "raw_bytes": 209912,
+      "raw_sha256": "7d5e5fddb468a65babc82955e0c2a4a5f2f6549397943ce43e205ab47bba00c4",
+      "gz_bytes": 89360,
+      "gz_sha256": "6b47fb7fd3bf215374015f8d226d09344ef2e8f8854ebf0ff20825b04929f238",
+      "stored_as": "archive/results_1.json.gz"
+    },
+    "results_2.json": {
+      "raw_bytes": 209808,
+      "raw_sha256": "51202513341e9ccab094e549de38f8d416b74eeedac2eab63d0c88c73f992dc7",
+      "gz_bytes": 90081,
+      "gz_sha256": "6c628cb8a90a1329408438e9825534dd70c22333fc81f1ec3bc161212a669a3a",
+      "stored_as": "archive/results_2.json.gz"
+    },
+    "results_3.json": {
+      "raw_bytes": 209858,
+      "raw_sha256": "2c5f8535b0a4c16d300f78b7d7b8cdd7652a62cf3092fc037aea8b4e78d66126",
+      "gz_bytes": 90767,
+      "gz_sha256": "1b12f02748cb05d34c7e5166f915bf93c0e8ca0613de56875d9361e6b6de33d1",
+      "stored_as": "archive/results_3.json.gz"
+    }
+  }
+}
