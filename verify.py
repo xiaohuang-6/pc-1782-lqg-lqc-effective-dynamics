@@ -290,6 +290,10 @@ def main(root_override: str | None = None) -> int:
             r2 = rho2 / rcII
             Hf2 = (16.0 * math.pi / 3.0) * rho2 * (1.0 - r2) * (1.0 + 4.0 * g2 * (1.0 + g2) * r2) / (1.0 + 2.0 * g2 * r2 + math.sqrt(1.0 + 4.0 * g2 * (1.0 + g2) * r2))
             max_id = max(max_id, abs(Hh2 * Hh2 - Hf2))
+            # Verify algebraic equivalence of (3.7) with eq. (2.11) of arXiv:1807.05236
+            eps2 = 4.0 * (1.0 + g2) * r2
+            Hf2_1807 = (8.0 * math.pi / 3.0) * rho2 * (1.0 + g2 * eps2) * (1.0 - (1.0 + g2) * eps2 / ((1.0 + math.sqrt(1.0 + g2 * eps2)) ** 2))
+            max_id = max(max_id, abs(Hf2 - Hf2_1807))
         expect(max_id < 1e-12, f"Hamilton-Friedmann identity failed at gamma={gam}: {max_id}")
 
         # Trajectory checks from Slurm output
@@ -380,6 +384,10 @@ def main(root_override: str | None = None) -> int:
     expect(summary["archive_audit"]["total_rows"] == 8192, "summary total_rows != 8192")
     expect(abs(summary["archive_audit"]["worst_C"] - arch_worst_C) < 1e-20, "summary worst_C mismatch")
     expect(abs(summary["archive_audit"]["worst_D"] - arch_worst_D) < 1e-16, "summary worst_D mismatch")
+    expect(abs(summary["archive_audit"]["max_u_verlet_a_err"] - max(sh["max_u_verlet_a_err"] for sh in rep["shards"])) < 1e-20, "summary max_u_verlet_a_err != global max across all 4 shards")
+    expect(abs(summary["archive_audit"]["max_replay_diff_a"] - max(sh["max_arch_diff_a"] for sh in rep["shards"])) < 1e-20, "summary max_replay_diff_a != global max across all 4 shards")
+    expect(abs(summary["archive_audit"]["max_replay_diff_C"] - max(sh["max_arch_diff_C"] for sh in rep["shards"])) < 1e-20, "summary max_replay_diff_C != global max across all 4 shards")
+    expect(abs(summary["archive_audit"]["max_drift_formula_rel_err"] - max(sh["drift_formula_max_rel_err"] for sh in rep["shards"])) < 1e-16, "summary max_drift_formula_rel_err != global max across all 4 shards")
     expect(abs(summary["lqg_effective_constants"]["gamma_DL"] - g_dl) < 1e-13, "summary gamma_DL mismatch")
 
     for md_name in ("proof.md", "README.md", "log.md"):
@@ -399,6 +407,14 @@ def main(root_override: str | None = None) -> int:
     # Ensure no wrong attribution phrase slips in
     expect("Assanioussi, Dapor, Liegener, and Pawlowski (2018), arXiv:1710.04031" not in proof_txt, "erroneous 1710.04031 attribution in proof.md")
     expect("Assanioussi, Dapor, Liegener, and Pawlowski (2018), arXiv:1710.04031" not in readme_txt, "erroneous 1710.04031 attribution in README.md")
+    # Revision-1 prior-work attribution, mLQC-II classification, and global Verlet-error guards
+    expect("1807.05236" in proof_txt and "1807.05236" in readme_txt, "missing arXiv:1807.05236 citation in proof.md/README.md")
+    expect("0805.0136" in proof_txt and "0805.0136" in readme_txt, "missing arXiv:0805.0136 Corichi-Singh citation in proof.md/README.md")
+    expect("1801.07313" in proof_txt and "2.19" in proof_txt and "2.26" in proof_txt and "2.30" in proof_txt and "2.33" in proof_txt, "proof.md missing 1801.07313 eq. attribution for Theorem 3")
+    expect("Yang, Ding, and Ma" in proof_txt and "Yang, Ding, and Ma" in readme_txt, "missing Yang, Ding, and Ma attribution for mLQC-II")
+    expect("mLQC-II is not a full-LQG effective Hamiltonian" in proof_txt and "mLQC-II is not a full-LQG effective Hamiltonian" in readme_txt, "missing correction that mLQC-II is not a full-LQG effective Hamiltonian")
+    expect("9.68" in proof_txt and "9.68" in readme_txt, "missing global worst Velocity-Verlet replay error 9.68e-12 in proof.md/README.md")
+    expect("1.03e-12` worst replay error" not in readme_txt and "to $1.03\\times 10^{-12}$" not in proof_txt, "stale shard-3 Verlet error 1.03e-12 claimed as global max")
 
     man_path = root / "MANIFEST.json"
     expect(man_path.is_file(), "missing MANIFEST.json")

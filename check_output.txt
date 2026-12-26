@@ -1,2 +1,2 @@
-{"check_count": 466, "failed": 0, "pc": "PC-1782", "status": "PASS", "verdict": "PASS"}
-{"caught": 14, "status": "PASS", "total": 14}
+{"check_count": 477, "failed": 0, "pc": "PC-1782", "status": "PASS", "verdict": "PASS"}
+{"caught": 17, "status": "PASS", "total": 17}

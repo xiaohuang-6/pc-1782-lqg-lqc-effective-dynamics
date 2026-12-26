@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tamper test suite for PC-1782 verifier (14 targeted negative controls)."""
+"""Tamper test suite for PC-1782 verifier (17 targeted negative controls)."""
 
 from __future__ import annotations
 
@@ -154,6 +154,23 @@ def main() -> int:
         p.write_text(p.read_text(encoding="utf-8") + "\nUnbalanced $x test.\n", encoding="utf-8")
         update_manifest(r, "proof.md")
 
+    def t15_summary_u_verlet_last_shard_only(r: Path) -> None:
+        p = r / "summary.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["archive_audit"]["max_u_verlet_a_err"] = 1.028510610012745e-12
+        p.write_text(json.dumps(d, indent=2) + "\n", encoding="utf-8")
+        update_manifest(r, "summary.json")
+
+    def t16_missing_1807_citation(r: Path) -> None:
+        p = r / "proof.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("1807.05236", "0000.00000"), encoding="utf-8")
+        update_manifest(r, "proof.md")
+
+    def t17_missing_corichi_singh_0805(r: Path) -> None:
+        p = r / "proof.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("0805.0136", "0000.00000"), encoding="utf-8")
+        update_manifest(r, "proof.md")
+
     tests = [
         ("t01_archive_cpp_hash", t01_archive_cpp_hash),
         ("t02_archive_gz_bitflip", t02_archive_gz_bitflip),
@@ -169,6 +186,9 @@ def main() -> int:
         ("t12_summary_claim_inflated", t12_summary_claim_inflated),
         ("t13_citation_erratum_removed", t13_citation_erratum_removed),
         ("t14_unbalanced_dollar_latex", t14_unbalanced_dollar_latex),
+        ("t15_summary_u_verlet_last_shard_only", t15_summary_u_verlet_last_shard_only),
+        ("t16_missing_1807_citation", t16_missing_1807_citation),
+        ("t17_missing_corichi_singh_0805", t17_missing_corichi_singh_0805),
     ]
 
     caught = 0
